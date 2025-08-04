@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azzahra's Bouquet</title>
+  <link rel="icon" type="img/jpg" href="img/logotoko.jpg">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f1f1f1;
+      scroll-behavior: smooth;
+    }
+
+    /* Header & Navbar */
+    header {
+      background-color: #a81616;
+      color: white;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .brand p {
+      font-size: 14px;
+    }
+
+    .nav-menu ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-menu ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav-menu ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .wa-btn {
+      background-color: #25D366;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .wa-btn:hover {
+      background-color: #1ebe57;
+    }
+
+    /* Produk */
+    .produk-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 30px 20px;
+    }
+
+    .produk {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      width: 250px;
+      margin: 15px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .produk img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .produk h3 {
+      margin: 10px 0 5px;
+    }
+
+    .produk p {
+      font-weight: bold;
+      color: #a81616;
+    }
+
+    .produk button {
+      background-color: #a81616;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .produk button:hover {
+      background-color: #8e1313;
+    }
+
+    /* Tentang Kami & Kontak */
+    section {
+      padding: 60px 20px;
+      text-align: center;
+      background-color: #fffafc;
+    }
+
+    section h2 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #a81616;
+    }
+
+    section p {
+      max-width: 800px;
+      margin: 10px auto;
+      line-height: 1.6;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      margin: 30px auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1em;
+    }
+
+    .contact-form button {
+      background-color: #a81616;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #4A2C2A;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    /* Tombol Back to Top */
+    #topBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 99;
+      font-size: 18px;
+      padding: 10px 15px;
+      background-color: #a81616;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Responsif */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .nav-menu ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .wa-btn {
+        margin-top: 10px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div style="background-color: #ffebf0; padding: 10px 0;">
+  <marquee behavior="scroll" direction="left" scrollamount="6" style="color: #a81616; font-weight: bold; font-size: 18px;">
+    🌸 Selamat Datang di Azzahra's Bouquet — Temukan rangkaian bunga terbaik untuk momen spesial Anda! 🌸
+  </marquee>
+</div>
+
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <img src="img/logotoko.jpg" alt="Logo Zahra" class="logo">
+        <div>
+          <h1>Azzahra's Bouquet</h1>
+          <p>"Karangan Bunga Eksklusif untuk Momen Tak Terlupakan"</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="#">Beranda</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://wa.me/6282193794811" target="_blank" class="wa-btn">Chat WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- Produk -->
+  <div class="produk-container" id="produk">
+
+    <!-- Produk Gambar-->
+    <div class="produk">
+      <img src="img/Bunga1.jpg" alt="Produk 1">
+      <h3>Produk 1</h3>
+      <p>Rp 150.000</p>
+      <button onclick="beliProduk('Produk 1')">Beli</button>
+    </div>
+    <div class="produk">
+      <img src="img/Bunga2.jpg" alt="Produk 2">
+      <h3>Produk 2</h3>
+      <p>Rp 175.000</p>
+      <button onclick="beliProduk('Produk 2')">Beli</button>
+    </div>
+    <div class="produk">
+      <img src="img/Bunga3.jpg" alt="Produk 3">
+      <h3>Produk 3</h3>
+      <p>Rp 200.000</p>
+      <button onclick="beliProduk('Produk 3')">Beli</button>
+    </div>
+    <div class="produk">
+      <img src="img/Bunga4.jpg" alt="Produk 4">
+      <h3>Produk 4</h3>
+      <p>Rp 250.000</p>
+      <button onclick="beliProduk('Produk 4')">Beli</button>
+    </div>
+    <div class="produk">
+      <img src="img/Bunga5.jpg" alt="Produk 5">
+      <h3>Produk 5</h3>
+      <p>Rp 300.000</p>
+      <button onclick="beliProduk('Produk 5')">Beli</button>
+    </div>
+    <div class="produk">
+      <img src="img/Bunga6.jpg" alt="Produk 6">
+      <h3>Produk 6</h3>
+      <p>Rp 350.000</p>
+      <button onclick="beliProduk('Produk 6')">Beli</button>
+    </div>
+    <div class="produk">
+      <img src="img/Bunga7.jpg" alt="Produk 7">
+      <h3>Produk 7</h3>
+      <p>Rp 400.000</p>
+      <button onclick="beliProduk('Produk 7')">Beli</button>
+    </div>
+    <div class="produk">
+      <img src="img/Bunga8.jpg" alt="Produk 8">
+      <h3>Produk 8</h3>
+      <p>Rp 450.000</p>
+      <button onclick="beliProduk('Produk 8')">Beli</button>
+    </div>
+
+  </div>
+
+  <!-- Tentang Kami -->
+  <section id="tentang-kami" style="padding: 40px; background-color: #fff5f8; font-family: sans-serif; color: #333;">
+    <h2 style="text-align: center; color: #a81616;">Tentang Kami</h2>
+    <p style="max-width: 800px; margin: 20px auto; font-size: 16px; line-height: 1.6;">
+      Azzahra's Bouquet didirikan pada tahun 2022 dengan tujuan menghadirkan
+      keindahan dan kehangatan melalui rangkaian bunga eksklusif.Kami percaya bahwa setiap
+      bunga memiliki makna, dan kami ingin membantu Anda menyampaikan perasaan itu —
+      baik cinta, bahagia,terima kasih, maupun duka — dengan bunga yang dirangkai penuh ketulusan.
+    </p>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 30px;">
+      <div style="flex: 1; min-width: 250px; max-width: 350px;">
+        <h3 style="color: #a81616;">Visi</h3>
+        <p>Mewujudkan toko bunga online terpercaya yang menjadi pilihan utama untuk setiap momen spesial Anda.</p>
+      </div>
+      <div style="flex: 1; min-width: 250px; max-width: 350px;">
+        <h3 style="color: #a81616;">Misi</h3>
+        <ul style="padding-left: 20px;">
+          <li>Menghadirkan karangan bunga berkualitas tinggi dan estetis.</li>
+          <li>Memberikan pelayanan yang cepat, ramah, dan profesional.</li>
+          <li>Menyediakan pilihan desain bunga yang bisa disesuaikan kebutuhan pelanggan.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="max-width: 800px; margin: 40px auto;">
+      <h3 style="color: #a81616;">Apa yang Membuat Kami Berbeda?</h3>
+      <ul style="padding-left: 20px;">
+        <li>Bunga segar setiap hari langsung dari petani lokal.</li>
+        <li>Desain unik, elegan, dan bisa custom sesuai acara.</li>
+        <li>Pengiriman cepat & tepat waktu ke seluruh Indonesia.</li>
+        <li>Bonus kartu ucapan GRATIS di setiap pesanan.</li>
+      </ul>
+    </div>
+
+    <blockquote style="text-align: center; font-style: italic; color: #a81616; margin-top: 30px;">
+      "Bunga dari Azzahra's Bouquet bikin acara lamaran aku jadi lebih spesial. Recommended banget!" – Azzahra, Luwu
+      utara
+    </blockquote>
+  </section>
+
+
+  <!-- Kontak -->
+  <section id="kontak">
+    <h2>Hubungi Kami</h2>
+    <p>Ingin memesan atau konsultasi? Hubungi kami melalui:</p>
+    <p><strong>WhatsApp:</strong> 0821-9379-4811</p>
+    <p><strong>Email:</strong> info@azzahrasbouquet.com</p>
+
+    <form class="contact-form">
+      <input type="text" placeholder="Nama Anda" required>
+      <input type="email" placeholder="Email Anda" required>
+      <textarea placeholder="Pesan Anda" rows="5"></textarea>
+      <button type="submit">Kirim Pesan</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Azzahra's Bouquet. All rights reserved.
+  </footer>
+
+  <!-- Back to Top -->
+  <button onclick="scrollToTop()" id="topBtn" title="Kembali ke atas">⬆</button>
+
+  <!-- Script -->
+  <script>
+    function beliProduk(namaProduk) {
+      alert("Kamu memilih " + namaProduk + ". Silakan lanjutkan ke WhatsApp untuk pemesanan.");
+    }
+
+    window.onscroll = function () {
+      const btn = document.getElementById("topBtn");
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btn.style.display = "block";
+      } else {
+        btn.style.display = "none";
+      }
+    };
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
